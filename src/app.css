@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GT America Trial";
+  src: url("/fonts/GT-America-Standard-Regular-Trial.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT America Trial";
+  src: url("/fonts/GT-America-Standard-Medium-Trial.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT America Trial";
+  src: url("/fonts/GT-America-Standard-Bold-Trial.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT America Mono Trial";
+  src: url("/fonts/GT-America-Mono-Medium-Trial.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-yellow: #FFCE00;
+  --body-size: 16px;
+  --body-line: 1.6;
+  --body-letter: -0.025em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+  body {
+    font-family: "GT America Trial", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: var(--body-size);
+    line-height: var(--body-line);
+    letter-spacing: var(--body-letter);
+    color: #ffffff;
+    background-color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    text-transform: none;
+  }
+  .text-brand-yellow {
+    color: var(--brand-yellow);
+  }
+}
+
+@layer components {
+
+  .body-copy {
+    font-family: "GT America Trial", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .hero-heading {
+    @apply font-display font-bold uppercase;
+    font-size: clamp(40px, 8vw, 155px);
+    letter-spacing: clamp(-0.05em, calc(-0.035em + 0.005vw), -0.02em);
+    line-height: 0.92;
+    transform: translateY(-54%);
+    will-change: transform;
+    -webkit-font-feature-settings: "case" 1;
+    font-feature-settings: "case" 1;
+    white-space: normal;
+  }
+
+
+  .play-button{
+    @apply h-[clamp(64px,12vw,159px)] w-[clamp(64px,12vw,159px)]
+                 rounded-full bg-brand-yellow text-black font-bold uppercase
+                 flex items-center justify-center;
+    font-size: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .play-button {
+      font-size: 16px;
+    }
+  }
+
+  .process-heading {
+    @apply font-display font-medium uppercase;
+    font-size: clamp(48px, 6.5vw, 128px);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    margin: 0 0 1rem;
+    will-change: transform;
+    -webkit-font-feature-settings: "case" 1;
+            font-feature-settings: "case" 1;
+  }
+
+  .process-heading .text-brand-yellow {
+    color: var(--brand-yellow);
+    @apply font-extrabold;
+  }
+
+  .pills-heading {
+    font-family: "GT America Mono Trial", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.36;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    padding-bottom: 75px;
+  }
+
+  .summary-heading {
+    font-family: "GT America Mono Trial", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }  
+
+  .summary {
+    font-family: "GT America Trial", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+
+
+}
+
+@layer utilities {
+  .scrollbar-black {
+    scrollbar-width: thin;
+    scrollbar-color: white #1F1F1F;
+  }
+
+  .scrollbar-black {
+    scrollbar-width: thin;
+    scrollbar-color: white #1F1F1F;
+    scrollbar-gutter: stable both-edges;
+    padding-bottom: 12px;
+  }
+
+  .scrollbar-black::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+    background: #1F1F1F;
+  }
+  .scrollbar-black::-webkit-scrollbar-thumb {
+    background: #000;
+    border-radius: 9999px;
+    border: 2px solid #1F1F1F;
+  }
+
+}
